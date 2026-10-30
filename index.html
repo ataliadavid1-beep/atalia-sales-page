@@ -1496,5 +1496,21 @@ src="https://www.facebook.com/tr?id=1483660570272218&ev=PageView&noscript=1"
       if (el) { el.setAttribute('data-scroll-mark', m[0]); io.observe(el); }
     });
   })();
+
+  // מעביר לקלנדלי מאיפה הגיעה לדף (utm_source) ומאיזה כפתור לחצה (utm_content),
+  // כדי שבפרטי הפגישה יופיע המקור
+  (function () {
+    var src = new URLSearchParams(location.search).get('utm_source') || 'direct';
+    var places = { 'hero-cta': 'hero', 'sticky-cta': 'sticky', 'final-cta': 'final' };
+    document.querySelectorAll('a[href*="calendly.com"]').forEach(function (a, i) {
+      var box = a.closest('#hero-cta, #sticky-cta, #final-cta');
+      var place = box ? places[box.id] : 'cta' + (i + 1);
+      var url = new URL(a.href);
+      url.searchParams.set('utm_source', src);
+      url.searchParams.set('utm_medium', 'sales_page');
+      url.searchParams.set('utm_content', place);
+      a.href = url.toString();
+    });
+  })();
 </script>
 
