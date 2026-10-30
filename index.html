@@ -1500,7 +1500,10 @@ src="https://www.facebook.com/tr?id=1483660570272218&ev=PageView&noscript=1"
   // מעביר לקלנדלי מאיפה הגיעה לדף (utm_source) ומאיזה כפתור לחצה (utm_content),
   // כדי שבפרטי הפגישה יופיע המקור
   (function () {
-    var src = new URLSearchParams(location.search).get('utm_source') || 'direct';
+    var qs = new URLSearchParams(location.search);
+    var src = qs.get('utm_source') || 'direct';
+    // מהשאלון מגיע גם utm_campaign = מאיפה הגיעה לשאלון (story, ig_bio, links...)
+    var campaign = qs.get('utm_campaign');
     var places = { 'hero-cta': 'hero', 'sticky-cta': 'sticky', 'final-cta': 'final' };
     document.querySelectorAll('a[href*="calendly.com"]').forEach(function (a, i) {
       var box = a.closest('#hero-cta, #sticky-cta, #final-cta');
@@ -1509,6 +1512,7 @@ src="https://www.facebook.com/tr?id=1483660570272218&ev=PageView&noscript=1"
       url.searchParams.set('utm_source', src);
       url.searchParams.set('utm_medium', 'sales_page');
       url.searchParams.set('utm_content', place);
+      if (campaign) url.searchParams.set('utm_campaign', campaign);
       a.href = url.toString();
     });
   })();
